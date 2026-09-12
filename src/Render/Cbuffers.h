@@ -6,24 +6,52 @@ struct alignas(16) CbPerObject {
 	Vector4f gUvRect = { 0.0f, 0.0f, 1.0f, 1.0f };
 	Vector4f gColor = { 1.0f, 1.0f, 1.0f, 1.0f };
 };
-struct Light {
-	Vector3f strength = {0,0,0};
-	float  falloffStart = 0;
-	Vector3f direction = {0,0,1};
-	float  falloffEnd = 0;
-	Vector3f position = {0,0,0};
-	float  spotPower = 0;
+
+struct alignas(16) Light
+{
+	Vector3f strength = { 0, 0, 0 }; // 12 bytes
+	float falloffStart = 0.0f; // 4 bytes
+
+	Vector3f direction = { 0, 0, 1 }; // 12 bytes
+	float falloffEnd = 0.0f; // 4 bytes
+
+	Vector3f position = { 0, 0, 0 }; // 12 bytes
+	float spotPower = 0.0f; // 4 bytes
+
+	uint32_t type = 0; // 4 bytes
+	Vector3f padding = { 0, 0, 0 }; // 12 bytes
 };
+
+//struct alignas(16) CbPass
+//{
+//	Matrix4x4f gViewProj = MATRIX_IDENTITY;       // 64 bytes
+//	Vector3f eyePosW = VEC3_FOWARD;           // 12 bytes
+//	float pad = 0.0f;                  // 4 bytes
+//	Light ambientLight;         // 48 bytes
+//	Light dirLight;             // 48 bytes
+//	Light pointLight;           // 48 bytes
+//	Light spotLight;            // 48 bytes
+//};
 
 struct alignas(16) CbPass
 {
-	Matrix4x4f gViewProj = MATRIX_IDENTITY;       // 64 bytes
-	Vector3f eyePosW = VEC3_FOWARD;           // 12 bytes
-	float pad = 0.0f;                  // 4 bytes
-	Light ambientLight;         // 48 bytes
-	Light dirLight;             // 48 bytes
-	Light pointLight;           // 48 bytes
-	Light spotLight;            // 48 bytes
+	Matrix4x4f gViewProj = MATRIX_IDENTITY; // 64 bytes
+
+	Vector3f eyePosW = VEC3_FOWARD; // 12 bytes
+	float pad = 0.0f; // 4 bytes
+
+	Vector4f ambientLight = { 0, 0, 0, 1 }; // 16 bytes
+	uint32_t lightCount = 0; // 4 bytes
+	Vector3f pad2 = { 0, 0, 0 }; // 12 bytes
+
+	Matrix4x4f gDirLightViewProj = MATRIX_IDENTITY; // 64 bytes
+	Matrix4x4f gSpotLightViewProj = MATRIX_IDENTITY; // 64 bytes
+
+	Vector4f gPointLightPosRange = { 0, 0, 0, 1 }; // xyz=position, w=range
+	float shadowBiasDir = 0.0015f; // 4 bytes
+	float shadowBiasSpot = 0.0010f; // 4 bytes
+	float shadowBiasPoint = 0.02f; // 4 bytes
+	float shadowStrength = 0.7f; // 4 bytes
 };
 
 struct alignas(16) CbParticle

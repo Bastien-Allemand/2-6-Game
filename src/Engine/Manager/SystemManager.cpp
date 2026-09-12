@@ -12,20 +12,23 @@
 #include "System/TextSystem.h"
 #include "System/ParticleSystem.h"
 #include "System/PostProcessSystem.h"
-
+#include "System/PathfindingSystem.h"
+#include "System/CameraVisibilitySystem.h"
 #include "IRenderer.h"
 #include "System/LightSystem.h"
 #include "ISystem.h"
-#include "IRenderer.h"
+
 
 SystemManager::SystemManager(GameManager* _GameManager)
 {
 	m_gameManager = _GameManager;
 	m_systems.push_back(new StateMachineSystem());
 	m_systems.push_back(new CameraSystem());
+	m_systems.push_back(new CameraVisibilitySystem());
 	m_systems.push_back(new InputSystem());
 	m_systems.push_back(new ColliderSystem());
 	m_systems.push_back(new PhysicSystem());
+	m_systems.push_back(new PathfindingSystem());
 
 	//To Be Draw At The End
 	m_systems.push_back(new MeshSystem());

@@ -15,6 +15,7 @@ public:
 
     T* AddComponent(uint32 _entity);
 	T* GComponent(uint32 _entity);
+    Vector<T>* GAllComponents();
 	void Remove(uint32 _entity) override;
 
     Vector<uint32> GEntityIds();
@@ -92,4 +93,10 @@ Vector<uint32> ComponentPool<T>::GEntityIds()
         if (m_index[i] != MAX_VALUE)
             entityIds.push_back(m_index[i]);
 	return entityIds;
+}
+
+template<typename T>
+inline Vector<T>* ComponentPool<T>::GAllComponents()
+{
+    return m_components;
 }

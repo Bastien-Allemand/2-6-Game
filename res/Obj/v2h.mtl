@@ -1,0 +1,192 @@
+# Blender 4.5.0 MTL File: 'None'
+# www.blender.org
+
+newmtl CARPET
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd -o -0.6999998 -0.69999933 0 -s 2.4000015 2.5000014 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/tapis/Fabric028_1K-JPG_Color.jpg
+map_Ns -o -0.6999998 -0.69999933 0 -s 2.4000015 2.5000014 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/tapis/Fabric028_1K-JPG_Roughness.jpg
+map_Bump -o -0.6999998 -0.69999933 0 -s 2.4000015 2.5000014 0 -bm 1.000000 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/tapis/Fabric028_1K-JPG_NormalDX.jpg
+
+newmtl Material.002
+Ka 0.468278 0.468278 0.468278
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Ns -s 4.3 9.6 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/PaintedWood007B_1K-PNG/PaintedWood007B_1K-PNG_Roughness.png
+map_Bump -s 4.3 9.6 0 -bm 1.000001 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/PaintedWood007B_1K-PNG/PaintedWood007B_1K-PNG_NormalDX.png
+
+newmtl Material.005
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns -s 4.3 9.6 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/Bricks060_1K-PNG/Bricks060_1K-PNG_Roughness.png
+map_Bump -s 4.3 9.6 0 -bm 1.000001 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/Bricks060_1K-PNG/Bricks060_1K-PNG_NormalDX.png
+
+newmtl Material.006
+Ka 0.468278 0.468278 0.468278
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Ns -s 1.4000001 7.100003 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/Planks025A_1K-PNG/Planks025A_1K-PNG_Roughness.png
+map_Bump -s 1.4000001 7.100003 0 -bm 1.000001 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/PaintedWood007B_1K-PNG/PaintedWood007B_1K-PNG_NormalDX.png
+
+newmtl Material_#45
+Ns 0.000000
+Ka 0.492447 0.492447 0.492447
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.620000
+d 1.000000
+illum 3
+map_Kd C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/low-poly-military-jacket-tactical-top/source/Military Kitel/textures/DefaultMaterial_albedo.png
+
+newmtl cuisine_
+Ka 0.500000 0.500000 0.500000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 3
+map_Kd -s 18.4 16.699997 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/checkered_pavement_tiles_1k.blend/textures/checkered_pavement_tiles_diff_1k.jpg
+map_Ns -s 18.4 16.699997 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_rough_1k.exr
+map_Bump -s 18.4 16.699997 0 -bm 0.599998 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_nor_gl_1k.exr
+
+newmtl door
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl envelope
+Ns 2.500001
+Ka 1.000000 1.000000 1.000000
+Kd 0.806952 0.745404 0.603827
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl ground_1
+Ns 0.999999
+Ka 1.000000 1.000000 1.000000
+Kd 0.658824 0.658824 0.658824
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+
+newmtl mur_cuisine
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl parquet
+Ka 0.500000 0.500000 0.500000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 3
+map_Kd -s 5 8.199999 2.9802322e-08 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_diff_1k.jpg
+map_Ns -s 5 8.199999 2.9802322e-08 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_rough_1k.exr
+map_Bump -s 5 8.199999 2.9802322e-08 -bm 4.499998 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_nor_gl_1k.exr
+
+newmtl parquet.001
+Ka 0.500000 0.500000 0.500000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 3
+map_Kd -s 30 4.7 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_diff_1k.jpg
+map_Ns -s 30 4.7 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_rough_1k.exr
+map_Bump -s 30 4.7 0 -bm 4.499998 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_nor_gl_1k.exr
+
+newmtl parquet.002
+Ka 0.500000 0.500000 0.500000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 3
+map_Kd -s 17 8.2 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/dark_wooden_planks_1k.blend/dark_wooden_planks_diff_1k.jpg
+map_Ns -s 17 8.2 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/dark_wooden_planks_1k.blend/dark_wooden_planks_rough_1k.exr
+map_Bump -s 17 8.2 0 -bm 4.499998 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_nor_gl_1k.exr
+
+newmtl parquet.003
+Ka 0.500000 0.500000 0.500000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 3
+map_Kd -s 17 8.2 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_diff_1k.jpg
+map_Ns -s 17 8.2 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_rough_1k.exr
+map_Bump -s 17 8.2 0 -bm 4.499998 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Downloads/dark_wooden_planks_1k.blend/textures/dark_wooden_planks_nor_gl_1k.exr
+
+newmtl poigner_de_porte_
+Ns 568.178894
+Ka 0.918429 0.918429 0.918429
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 3
+map_Kd -s 5.0999994 5.2000046 0 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/Metal048C_1K-JPG/Metal048C_1K-JPG_Color.jpg
+map_Bump -s 5.0999994 5.2000046 0 -bm 7.000000 C:/Users/Ballemandleungpin/Downloads/C:/Users/rgaut/Pictures/Textures/Metal048C_1K-JPG/Metal048C_1K-JPG_NormalDX.jpg
+
+newmtl porte_manteau
+Ns 90.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.010330 0.006995 0.005182
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl vitre
+Ns 1000.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl vitre.001
+Ns 1000.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2

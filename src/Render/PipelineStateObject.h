@@ -11,6 +11,7 @@ public:
 	ID3D12PipelineState* GPsoParticleEmit() { return m_psoParticleEmit; }
 	ID3D12PipelineState* GPsoParticleDraw() { return m_psoParticleDraw; }
 	ID3D12PipelineState* GPsoPostProcess(WString _shaderPath) { return m_psoPostProcess[_shaderPath]; }
+	ID3D12PipelineState* GPsoShadow() { return m_pipelineStateShadow; }
 	ID3D12RootSignature* GRootSig() { return m_rootSig; }
 	ID3D12RootSignature* GComputeRootSig() { return m_computeRootSig; }
 	ID3D12RootSignature* GParticleDrawRootSig() { return m_particleDrawRootSig; }
@@ -19,6 +20,7 @@ public:
 private:
 	ID3D12PipelineState* m_pipelineState = nullptr;
 	ID3D12PipelineState* m_pipelineStateUI = nullptr;
+	ID3D12PipelineState* m_pipelineStateShadow = nullptr;
 	ID3D12PipelineState* m_psoParticleUpdate = nullptr;
 	ID3D12PipelineState* m_psoParticleEmit = nullptr;
 	ID3D12PipelineState* m_psoParticleDraw = nullptr;

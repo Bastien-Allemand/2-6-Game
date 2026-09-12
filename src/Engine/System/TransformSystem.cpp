@@ -21,6 +21,6 @@ void TransformSystem::Update(GameManager* _gameManager)
 	{
 		if (entity == -1) continue;
 
-
+		
 	}
 }

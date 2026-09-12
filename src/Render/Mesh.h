@@ -1,28 +1,42 @@
 #pragma once
-#include "Geometry.h"
 #include <DirectXCollision.h>
 #include <d3d12.h>
+
+#include "Core/Utils.h"
+
 class CommandContext;
 class RenderDevice;
+
+struct Vertex;
+class Geometry;
+struct Texture;
 
 class Mesh
 {
 public:
     size_t GetIndexCount() const;
-	DirectX::BoundingSphere GBounds() const { return geoBounds; }
-	void BuildGeometry(const Geometry& _geo);
+    DirectX::BoundingBox* GBounds();
+    Vector3f GCCenterOffset() const { return m_offsetCenter; };
+	void BuildGeometry(Geometry& _geo);
     bool Upload(ID3D12Device* _rd, ID3D12GraphicsCommandList* _list);
     void Bind(ID3D12GraphicsCommandList* _list);
+    bool set() { return geoSet; }
+
+    void SDefaultTexture(Texture* _texture) { m_defaultTexture = _texture; }
+    Texture* GDefaultTexture() const { return m_defaultTexture; }
+
+    String name;
 private:
     bool geoSet = false;
 
-	DirectX::BoundingSphere geoBounds;  
+	DirectX::BoundingBox m_geoBounds;  
+    Vector3f m_offsetCenter;
 
     uint32 m_vertexCount = 0;
-    Vector<Vertex> m_vertices;
+    Vertex* m_vertices;
 
     uint32 m_indexCount = 0;
-    Vector<uint32> m_indices;
+    uint32* m_indices;
 
     ID3DBlob* m_vBuffer = nullptr;
     ID3DBlob* m_iBuffer = nullptr;
@@ -40,4 +54,9 @@ private:
 	void UploadVertex(ID3D12Device* _rd, ID3D12GraphicsCommandList* _list);
 	ID3D12Resource* CreateDefaultBuffer(ID3D12Device* _rd, ID3D12GraphicsCommandList* _list, const void* _data, UINT64 _byteSize, ID3D12Resource* _uploadBuffer);
 	bool m_isUploaded = false;
+
+    Vector<MtlMaterial> m_material;
+    uint32 m_smoothingGroup;
+
+    Texture* m_defaultTexture = nullptr;
 };

@@ -1,0 +1,17 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\ide",
+    "\\ide\\Engine\\x64",
+    "\\ide\\Engine\\x64\\Debug",
+    "\\ide\\Engine\\x64\\Debug\\intermediate",
+    "\\res",
+    "\\res\\Obj",
+    "\\src",
+    "\\src\\Engine",
+    "\\src\\Engine\\Component",
+    "\\src\\Engine\\System"
+  ],
+  "SelectedNode": "\\ide\\OperatorEngine.sln",
+  "PreviewInSolutionExplorer": false
+}

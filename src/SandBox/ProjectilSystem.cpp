@@ -9,6 +9,9 @@
 #include "Manager/GameManager.h"
 #include "Mesh.h"
 #include "Geometry.h"
+#include "GeometryFactory.h"
+
+#include "Core/Utils.h"
 
 ProjectilSystem::ProjectilSystem()
 {
@@ -19,7 +22,7 @@ void ProjectilSystem::Init(GameManager* _gameManager)
 {
 	m_projectilMesh = new Mesh();
 	Geometry geo;
-	geo.BuildSphere(16, 16, 0.5f);
+	geo = GeometryFactory::BuildSphere(16, 16, 0.5f);
 	m_projectilTexture = _gameManager->GRenderEngine()->LoadTexture(L"../../res/Render/Test.dds");
 	_gameManager->GRenderEngine()->InitMesh(*m_projectilMesh, geo);
 	m_isInit = true;

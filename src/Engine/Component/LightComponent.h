@@ -6,12 +6,13 @@ struct LightComponent
 public:
 	enum LightType
 	{
-		Ambient = 0,
+		Ambient,
 		Directional,
 		Point,
 		Spot
-	} 
-	Type = LightType::Ambient;
+	};
+	
+	LightType type = LightType::Ambient;
 
 	Light* LightData = nullptr;
 

@@ -10,4 +10,5 @@ public:
 	Mesh* mesh = nullptr;
 	Texture* texture = nullptr;
 	bool visible = true;
+	bool invisibleMesh = false;
 };

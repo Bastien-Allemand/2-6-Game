@@ -19,9 +19,9 @@ public:
     ImageLoader() = default;
     ~ImageLoader();
 
-    void Initialize(ID3D12Device* _device,ID3D12CommandQueue* _commandQueue,ID3D12DescriptorHeap* _srvHeap,UINT _descriptorSize);
+    void Initialize(ID3D12Device* _device,ID3D12CommandQueue* _commandQueue,ID3D12DescriptorHeap* _srvHeap,UINT _descriptorSize, UINT _firstDescriptorIndex);
 
-    bool LoadFromFile(const wchar_t* _filePath, Image& _outImage);
+    bool LoadFromFile(const WString _filePath, Image& _outImage);
 
     void BindForDraw(ID3D12GraphicsCommandList* _commandList, UINT _rootParameterIndex, const Image& _image);
 
@@ -30,7 +30,7 @@ public:
     void WaitForGPU();
 
 private:
-    bool UploadTexture(Image& _outImage, std::vector<D3D12_SUBRESOURCE_DATA>& _subresources);
+    bool UploadTexture(Image& _outImage, std::vector<D3D12_SUBRESOURCE_DATA>& _subresources, bool _needsCopyDestTransition);
     bool AllocateDescriptor(Image& _outImage);
     void ExecuteUploadCommands();
 

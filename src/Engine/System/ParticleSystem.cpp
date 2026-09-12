@@ -33,7 +33,8 @@ void ParticleSystem::Update(GameManager* _gameManager)
 		Vector3f emitPos = tc ? tc->localTransform.position : Vector3f(0, 0, 0);
 
 		ParticleEmitterComponent* emitter = emitterPool->GComponent(entityId);
-		emitter->m_texture = m_renderer->LoadTexture(emitter->m_pathTexture->c_str());
+		if (emitter->m_texture == nullptr)
+			emitter->m_texture = m_renderer->LoadTexture(emitter->m_pathTexture->c_str());
 
 		ParticleUpdateParams params;
 		params.emitterPosition = emitPos;

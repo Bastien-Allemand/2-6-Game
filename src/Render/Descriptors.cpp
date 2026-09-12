@@ -27,7 +27,7 @@ bool Descriptors::InitRTV(ID3D12Device* _device)
 bool Descriptors::InitDSV(ID3D12Device* _device)
 {
 	D3D12_DESCRIPTOR_HEAP_DESC dsvHeapDesc = {};
-	dsvHeapDesc.NumDescriptors = 2; // One for each buffer
+	dsvHeapDesc.NumDescriptors = 16;
 	dsvHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_DSV;
 	dsvHeapDesc.Flags = D3D12_DESCRIPTOR_HEAP_FLAG_NONE;
 
@@ -50,7 +50,7 @@ bool Descriptors::InitDSV(ID3D12Device* _device)
 bool Descriptors::InitCBV(ID3D12Device* _device)
 {
 	D3D12_DESCRIPTOR_HEAP_DESC cbvHeapDesc = {};
-	cbvHeapDesc.NumDescriptors = 256; // One for each buffer
+	cbvHeapDesc.NumDescriptors = 1000000; // One for each buffer
 	cbvHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
 	cbvHeapDesc.Flags = D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
 	cbvHeapDesc.NodeMask = 0;
@@ -58,12 +58,6 @@ bool Descriptors::InitCBV(ID3D12Device* _device)
 	if (FAILED(hr))
 	{
 		Log(true, "Failed to create CBV descriptor heap"); 
-		return 1;
-	}
-	//hr = m_rtvDescriptorSize = _device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
-	if (FAILED(hr))
-	{
-		Log(true, "Failed to get CBV descriptor size"); 
 		return 1;
 	}
 	return 0;

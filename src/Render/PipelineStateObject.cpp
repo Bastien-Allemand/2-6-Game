@@ -129,12 +129,48 @@ bool PipelineStateObject::Init(ID3D12Device* _device)
 
 	InitPostProcessRootSig(_device);
 
+	// --- PSO pour les ombres ---
+	ID3DBlob* vsShadow = Utils::CompileShader(L"../../res/Shaders/Shadow.hlsl", nullptr, "VS", "vs_5_0");
+	if (vsShadow == nullptr)
+	{
+		Log(true, "Shadow VS compilation failed");
+		return 1;
+	}
+
+	D3D12_GRAPHICS_PIPELINE_STATE_DESC shadowDesc = {};
+	InitInputLayout(&shadowDesc);
+	shadowDesc.pRootSignature = m_rootSig;
+	shadowDesc.VS = { vsShadow->GetBufferPointer(), vsShadow->GetBufferSize() };
+	shadowDesc.PS = { nullptr, 0 };
+	shadowDesc.RasterizerState = CD3DX12_RASTERIZER_DESC(D3D12_DEFAULT);
+	shadowDesc.RasterizerState.DepthBias = 1000;
+	shadowDesc.RasterizerState.SlopeScaledDepthBias = 1.0f;
+	shadowDesc.BlendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
+	shadowDesc.DepthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
+	shadowDesc.SampleMask = UINT_MAX;
+	shadowDesc.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
+	shadowDesc.NumRenderTargets = 0;
+	shadowDesc.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
+	shadowDesc.SampleDesc.Count = 1;
+
+	hr = _device->CreateGraphicsPipelineState(&shadowDesc, IID_PPV_ARGS(&m_pipelineStateShadow));
+	if (FAILED(hr))
+	{
+		Log(true, "Failed to create shadow pipeline state");
+		return 1;
+	}
+
 	return 0;
 }
 
 bool PipelineStateObject::LoadPostProcessShader(ID3D12Device* _device, const wchar_t* _shaderPath)
 {
 	ID3DBlob* cs = Utils::CompileShader(_shaderPath, nullptr, "CSMain", "cs_5_0");
+	if (cs == nullptr)
+	{
+		Log(true, "Post-process shader compilation failed");
+		return 1;
+	}
 
 	D3D12_COMPUTE_PIPELINE_STATE_DESC computeDesc = {};
 	computeDesc.pRootSignature = m_postProcessRootSig;
@@ -272,29 +308,64 @@ bool PipelineStateObject::InitPostProcessRootSig(ID3D12Device* _device)
 bool PipelineStateObject::InitRootSig(ID3D12Device* _device)
 {
 	CD3DX12_DESCRIPTOR_RANGE texTable;
-	texTable.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0);
-	CD3DX12_ROOT_PARAMETER rootParameters[3];
-	rootParameters[0].InitAsConstantBufferView(0); //register b0
-	rootParameters[1].InitAsConstantBufferView(1); //register b1
+	texTable.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0); // t0
 
+	CD3DX12_DESCRIPTOR_RANGE lightTable;
+	lightTable.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 1); // t1
+
+	CD3DX12_DESCRIPTOR_RANGE shadowTable;
+	shadowTable.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 2); // t2
+
+	CD3DX12_DESCRIPTOR_RANGE spotShadowTable;
+	spotShadowTable.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 3); // t3
+
+	CD3DX12_DESCRIPTOR_RANGE pointShadowTable;
+	pointShadowTable.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 4); // t4
+
+   CD3DX12_ROOT_PARAMETER rootParameters[7];
+	rootParameters[0].InitAsConstantBufferView(0);
+	rootParameters[1].InitAsConstantBufferView(1);
 	rootParameters[2].InitAsDescriptorTable(1, &texTable, D3D12_SHADER_VISIBILITY_PIXEL);
+	rootParameters[3].InitAsDescriptorTable(1, &lightTable, D3D12_SHADER_VISIBILITY_PIXEL);
+	rootParameters[4].InitAsDescriptorTable(1, &shadowTable, D3D12_SHADER_VISIBILITY_PIXEL);
+	rootParameters[5].InitAsDescriptorTable(1, &spotShadowTable, D3D12_SHADER_VISIBILITY_PIXEL);
+	rootParameters[6].InitAsDescriptorTable(1, &pointShadowTable, D3D12_SHADER_VISIBILITY_PIXEL);
 
 	CD3DX12_STATIC_SAMPLER_DESC linearWrap(
-		0,                                // register s0
-		D3D12_FILTER_MIN_MAG_MIP_LINEAR,  
-		D3D12_TEXTURE_ADDRESS_MODE_WRAP,  
+		0,
+		D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+		D3D12_TEXTURE_ADDRESS_MODE_WRAP,
 		D3D12_TEXTURE_ADDRESS_MODE_WRAP,
 		D3D12_TEXTURE_ADDRESS_MODE_WRAP);
+
+	CD3DX12_STATIC_SAMPLER_DESC shadowCmp(
+		1,
+		D3D12_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT,
+		D3D12_TEXTURE_ADDRESS_MODE_BORDER,
+		D3D12_TEXTURE_ADDRESS_MODE_BORDER,
+		D3D12_TEXTURE_ADDRESS_MODE_BORDER,
+		0.0f,
+		16,
+		D3D12_COMPARISON_FUNC_LESS_EQUAL,
+		D3D12_STATIC_BORDER_COLOR_OPAQUE_WHITE);
+
+	CD3DX12_STATIC_SAMPLER_DESC shadowLinear(
+		2,
+		D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+		D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+		D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+		D3D12_TEXTURE_ADDRESS_MODE_CLAMP);
+
+ CD3DX12_STATIC_SAMPLER_DESC samplers[] = { linearWrap, shadowCmp, shadowLinear };
 
 	CD3DX12_ROOT_SIGNATURE_DESC rootSigDesc;
 	rootSigDesc.Init(
 		_countof(rootParameters),
 		rootParameters,
-		1,              // Nombre de samplers statiques
-		&linearWrap,    // Pointeur vers le sampler
+		_countof(samplers),
+		samplers,
 		D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT
 	);
-
 
 	ID3DBlob* serializedRootSig = nullptr;
 	ID3DBlob* errorBlob = nullptr;

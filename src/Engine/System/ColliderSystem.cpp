@@ -24,7 +24,6 @@ void ColliderSystem::Update(GameManager* _gameManager)
     for (size_t i = 0; i < m_entities.size(); i++)
     {
         ColliderComponent* colliderA = m_componentManager->GComponent<ColliderComponent>(m_entities[i]);
-		if (!colliderA || colliderA->isTrigger) continue;
 		colliderA->collideWith.clear();
 		colliderA->normals.clear();
     }
@@ -47,7 +46,6 @@ void ColliderSystem::Update(GameManager* _gameManager)
         for (size_t j = i + 1; j < m_entities.size(); j++)
         {
             uint32 entityB = m_entities[j];
-
             TransformComponent* transformB = m_componentManager->GComponent<TransformComponent>(entityB);
             ColliderComponent* colliderB = m_componentManager->GComponent<ColliderComponent>(entityB);
 
@@ -69,7 +67,6 @@ void ColliderSystem::Update(GameManager* _gameManager)
 
 			colliderA->Updatebound(*transformA);
 			colliderB->Updatebound(*transformB);
-            //_Log("Collision detected between Entity %u and Entity %u", entityA, entityB);
             if (colliderA->Intersect(*colliderB))
             {
                 colliderA->collideWith.push_back(entityB);

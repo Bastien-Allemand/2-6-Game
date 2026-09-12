@@ -7,7 +7,7 @@
 #include "Component/UIImageComponent.h"
 #include "Component/TextComponent.h"
 #include "IRenderer.h"
-#include "Core/Window.h"
+#include "Core/Platform/IWindow.h"
 #include "Font.h"
 
 UISystem::UISystem()
@@ -57,7 +57,10 @@ void UISystem::Update(GameManager* _gameManager)
 			if (text->pathData)
 			{
 				Font* font = new Font();
-				font->LoadFontData(text, *text->pathData);
+				if (font->LoadFontData(text, *text->pathData))
+				{
+					delete font;
+				}
 			}
 			text->isInitialized = true;
 		}
@@ -111,8 +114,8 @@ void UISystem::Update(GameManager* _gameManager)
 
 void UISystem::ComputeScreenRect(GameManager* _gameManager)
 {
-	float sw = (float)_gameManager->GWindow()->GCWidth();
-	float sh = (float)_gameManager->GWindow()->GCHeight();
+   float sw = (float)_gameManager->GWindow()->GcWidth();
+	float sh = (float)_gameManager->GWindow()->GcHeight();
 
 	for (uint32 entity : m_uiPool->GEntityIds())
 	{

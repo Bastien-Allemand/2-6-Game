@@ -8,7 +8,6 @@ class App
 public:
 	void Initialize(GameManager* _gameManager);
 	~App();
-	void Run();
 private:
 	Mesh* m_mesh;
 	Mesh* m_mesh2;
@@ -18,5 +17,7 @@ private:
 
 	Light* m_light;
 	Light* m_light2;
+	Light* m_light3;
+	Light* m_torchLight;
 };
 

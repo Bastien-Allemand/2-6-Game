@@ -8,12 +8,16 @@
 #include <cstdint>
 #include <array>
 #include <unordered_map>
+#include <list>
+
 
 #define RESET   "\033[0m"
 #define RED     "\033[31m"
 #define GREEN   "\033[32m"
 #define CYAN    "\033[36m"
 #define BOLD    "\033[1m"
+
+inline constexpr float PI = 3.14159f;
 
 using int8 = std::int8_t;
 using int16 = std::int16_t;
@@ -27,6 +31,8 @@ using uint64 = std::uint64_t;
 
 inline constexpr uint32 MAX_VALUE = 4294967295u;
 
+using wchar = wchar_t;
+
 using float64 = double;
 
 using Vector2i = DirectX::XMINT2;
@@ -36,6 +42,11 @@ using Vector2ui = DirectX::XMUINT2;
 using Vector3ui = DirectX::XMUINT3;
 
 using Vector2f = DirectX::XMFLOAT2;
+
+inline Vector2f operator-(const Vector2f& _a,const Vector2f& _b)
+{
+    return Vector2f(_a.x - _b.x, _a.y - _b.y);
+}
 
 using Vector3f = DirectX::XMFLOAT3;
 
@@ -136,7 +147,14 @@ inline Vector3f Normalize(const Vector3f& _v)
     DirectX::XMStoreFloat3(&result, vec);                    // store back
     return result;
 }
-
+inline Vector2f Normalize(const Vector2f& _v)
+{
+    DirectX::XMVECTOR vec = DirectX::XMLoadFloat2(&_v);        // load XMFLOAT3 into XMVECTOR
+    vec = DirectX::XMVector2Normalize(vec);                  // normalize
+    Vector2f result;
+    DirectX::XMStoreFloat2(&result, vec);                    // store back
+    return result;
+}
 // Dot product of two Vector3f
 inline float Dot(const Vector3f& _a, const Vector3f& _b)
 {
@@ -186,8 +204,24 @@ using XVector = DirectX::XMVECTOR;
 using String = std::string;
 using WString = std::wstring;
 
+inline String WCTStr(const wchar _a)
+{
+    const WString ws(L"" + _a);
+    const String s(ws.begin(), ws.end());
+    return s;
+}
+inline const WString CTWStr(const char* _a)
+{
+    const String s(_a);
+    const WString ws(s.begin(), s.end());
+    return ws;
+}
+
 template<typename T>
 using Vector = std::vector<T>;
+
+template <class T>
+using List = std::list<T>;
 
 template<typename Key, typename Value>
 using UnOrderedMap = std::unordered_map<Key, Value>;

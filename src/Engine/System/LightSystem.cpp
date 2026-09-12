@@ -28,7 +28,14 @@ void LightSystem::Update(GameManager* _gameManager)
 		LightComponent* lightComponent = m_componentManager->GComponent<LightComponent>(entityId);
 		if (!lightComponent->initialize)
 		{
-			m_renderer->SLight(lightComponent->LightData,lightComponent->Type);
+			if(lightComponent->type == 0)
+			{
+				m_renderer->SLight(lightComponent->LightData, lightComponent->type);
+			}
+			else
+			{
+				m_renderer->AddLight(lightComponent->LightData, lightComponent->type);
+			}
 			lightComponent->initialize = true;
 		}
 		TransformComponent* transformComponent = m_componentManager->GComponent<TransformComponent>(entityId);

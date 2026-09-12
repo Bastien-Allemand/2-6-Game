@@ -1,0 +1,124 @@
+```# Full MTL torture test
+
+# First material
+newmtl Material_Base
+
+Ka 1.000 1.000 1.000
+Kd 0.800 0.800 0.800
+Ks 0.500 0.500 0.500
+Ns 96.078431
+d 1.0
+illum 2
+
+# Diffuse with options + spaced filename
+map_Kd -o 1 2 3 -s 0.5 0.5 0.5 my texture file diffuse.png
+
+# Ambient map (rare)
+map_Ka ambient_map.png
+
+# Specular map with weird scaling
+map_Ks -s 10 10 10 specular.png
+
+# Shininess map
+map_Ns shininess_map.png
+
+# Opacity maps (both variants)
+map_d opacity.png
+map_Tr transparency.png
+
+# Bump maps (both keywords)
+map_bump -bm 0.2 bump_map.png
+bump -bm 1.0 another_bump.png
+
+# Displacement
+disp displacement.exr
+
+# Decal
+decal decal_overlay.png
+
+# Reflection maps with types
+refl -type sphere reflection_sphere.png
+refl -type cube_top top.png
+refl -type cube_bottom bottom.png
+refl -type cube_front front.png
+refl -type cube_back back.png
+refl -type cube_left left.png
+refl -type cube_right right.png
+
+# Emissive (non-standard but used)
+map_Ke emissive.png
+
+# --------------------------------------------------
+
+# Second material with extreme values
+newmtl Material_Weird
+
+Ka 0 0 0
+Kd 1 1 1
+Ks 999 999 999
+Ns 1000
+d 0.0001
+illum 10
+
+# Huge scaling + offset
+map_Kd -s 1000 1000 1000 -o -999 -999 -999 huge_scale_texture.png
+
+# Filename with many spaces
+map_Ks super   long   spaced   texture   name   spec.png
+
+# Unknown option (should be ignored by parser)
+map_Kd -unknownFlag 123 another_texture.png
+
+# --------------------------------------------------
+
+# Third material with minimal definition
+newmtl Minimal
+map_Kd minimal.png
+
+# --------------------------------------------------
+
+# Fourth material with repeated properties
+newmtl DuplicateTest
+
+Kd 1 0 0
+Kd 0 1 0
+Kd 0 0 1   # last one should win
+
+map_Kd first.png
+map_Kd second.png   # last one should win
+
+# --------------------------------------------------
+
+# Fifth material with tricky ordering
+newmtl OutOfOrder
+
+map_Kd before_properties.png
+Kd 0.2 0.3 0.4
+
+map_bump bump_before_anything.png
+
+# --------------------------------------------------
+
+# Sixth material with edge cases
+newmtl EdgeCases
+
+# Empty-ish values but valid
+Ka 0 0 0
+Ks 0 0 0
+
+# Very long filename
+map_Kd this_is_a_very_long_texture_filename_that_keeps_going_and_going_and_going_diffuse_texture.png
+
+# Multiple reflection definitions
+refl reflection1.png
+refl reflection2.png
+
+# --------------------------------------------------
+
+# Seventh material with weird spacing
+newmtl    SpacingTest
+
+map_Kd     spaced_out_texture.png
+map_bump      -bm     0.5     spaced_bump.png
+
+# End of file```

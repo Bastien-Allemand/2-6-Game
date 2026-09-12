@@ -19,4 +19,8 @@ struct PostProcessComponent
 		if (postProcessResource != nullptr)
 			postProcessResource->Release();
 	}
+	bool operator<(const PostProcessComponent& a) const
+	{
+		return zOrder < a.zOrder;
+	}
 };

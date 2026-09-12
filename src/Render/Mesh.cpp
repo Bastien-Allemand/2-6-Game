@@ -1,11 +1,17 @@
 #include "pch.h"
 #include "Mesh.h"
-#include "Geometry.h"
 #include "CommandContext.h"
+#include "Core/Utils.h"
+#include "Geometry.h"
 
 size_t Mesh::GetIndexCount() const
 {
 	return m_indexCount ;
+}
+
+DirectX::BoundingBox* Mesh::GBounds()
+{
+	return &m_geoBounds;
 }
 
 bool Mesh::Upload(ID3D12Device* _rd, ID3D12GraphicsCommandList* _list)
@@ -39,18 +45,24 @@ void Mesh::Bind(ID3D12GraphicsCommandList* _list)
 	_list->IASetIndexBuffer(&ibv);
 }
 
-void Mesh::BuildGeometry(const Geometry& _geo)
+void Mesh::BuildGeometry(Geometry& _geo)
 {
-	geoBounds = _geo.geoBounds;
+	m_geoBounds = _geo.geoBounds;
 
-	m_vertices.assign(_geo.vertices,
-		_geo.vertices + _geo.vertexCount);
+	m_offsetCenter = _geo.centerOffset;
 
-	m_indices.assign(_geo.indices,
-		_geo.indices + _geo.indexCount);
+	m_vertices = _geo.vertices;
 
-	m_vertexCount = static_cast<uint32>(m_vertices.size());
-	m_indexCount = static_cast<uint32>(m_indices.size());
+	m_indices = _geo.indices;
+
+	m_vertexCount = _geo.vertexCount;
+	m_indexCount = _geo.indexCount;
+
+	m_material = _geo.material;
+
+	m_smoothingGroup = _geo.smoothingGroup;
+
+	name = _geo.name;
 
 	geoSet = true;
 }
@@ -61,7 +73,7 @@ void Mesh::UploadIndex(ID3D12Device* _rd, ID3D12GraphicsCommandList* _list)
 	const UINT ibByteSize = static_cast<UINT>(m_indexCount * sizeof(uint32));
 
 	// Créer le buffer GPU directement avec le tableau fourni
-	m_iGPUBuffer = CreateDefaultBuffer(_rd, _list,m_indices.data(), ibByteSize, m_iUpload);
+	m_iGPUBuffer = CreateDefaultBuffer(_rd, _list,m_indices, ibByteSize, m_iUpload);
 
 	m_indexFormat = DXGI_FORMAT_R32_UINT;
 	m_indexBufferByteSize = ibByteSize;
@@ -73,7 +85,7 @@ void Mesh::UploadVertex(ID3D12Device* _rd, ID3D12GraphicsCommandList* _list)
 	const UINT vbByteSize = static_cast<UINT>(m_vertexCount * sizeof(Vertex));
 
 	// Créer le buffer GPU directement avec le tableau fourni
-	m_vGPUBuffer = CreateDefaultBuffer(_rd, _list, m_vertices.data(), vbByteSize, m_vUpload);
+	m_vGPUBuffer = CreateDefaultBuffer(_rd, _list, m_vertices, vbByteSize, m_vUpload);
 
 	m_vertexByteStride = sizeof(Vertex);
 	m_vertexBufferByteSize = vbByteSize;

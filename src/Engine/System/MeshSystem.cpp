@@ -7,7 +7,6 @@
 #include "Component/TransformComponent.h"
 #include "Component/MeshComponent.h"
 #include "Manager/ComponentManager.h"
-#include "ComponentPool.h"
 #include "Transform.h"
 #include "Camera.h"
 #include "Mesh.h"	
@@ -25,7 +24,7 @@ void MeshSystem::Update(GameManager* _gameManager)
 {
 	DirectX::BoundingFrustum camFrustum;
 	Camera* camera = m_renderer->GCamera();
-	// Projection
+
 	DirectX::XMMATRIX proj = DirectX::XMMatrixPerspectiveFovLH(
 		camera->fov,
 		m_renderer->GCAspectRatio(),
@@ -33,34 +32,55 @@ void MeshSystem::Update(GameManager* _gameManager)
 		camera->farPlane
 	);
 
-	// Création du frustum en View Space
 	DirectX::BoundingFrustum::CreateFromMatrix(camFrustum, proj);
 
-	// Récupérer la View matrix
 	Matrix view = m_renderer->BuildViewMatrix();
-
-	// Calculer son inverse
 	Matrix invView = DirectX::XMMatrixInverse(nullptr, view);
-
-	// Transformer le frustum en World Space
 	camFrustum.Transform(camFrustum, invView);
 
-	m_renderer->BeginDraw();
+	struct VisibleItem
+	{
+		MeshComponent* mesh;
+		Matrix world;
+	};
+
+	Vector<VisibleItem> visible;
+	visible.reserve(m_entities.size());
+
 	for (uint32 entityId : m_entities)
 	{
-
 		TransformComponent*  transformComponent = m_componentManager->GComponent<TransformComponent>(entityId);
 		if (transformComponent == nullptr)	continue;
 
 		MeshComponent* meshComponent = m_componentManager->GComponent<MeshComponent>(entityId);
-
+		if (meshComponent == nullptr) continue;
+		String name = meshComponent->mesh->name;
+		if (!meshComponent->mesh->set()) continue;
 		if (!meshComponent->visible) continue;
-		DirectX::BoundingSphere meshBounds = meshComponent->mesh->GBounds();
-		meshBounds.Center = transformComponent->BuildworldTransfrom().position;
+		DirectX::BoundingBox meshBounds = *meshComponent->mesh->GBounds();
+		meshBounds.Center = transformComponent->BuildworldTransfrom().position + meshComponent->mesh->GCCenterOffset();
 
 		if (camFrustum.Intersects(meshBounds))
 		{
-			m_renderer->Draw(meshComponent->mesh,meshComponent->texture, transformComponent->BuildWorldMatrix());
+			visible.push_back({ meshComponent, transformComponent->BuildWorldMatrix() });
 		}
+	}
+
+	m_renderer->BeginDraw();
+
+	for (auto& item : visible)
+	{
+		m_renderer->DrawShadow(item.mesh->mesh, item.world);
+	}
+
+	for (auto& item : visible)
+	{
+		Texture* texture = item.mesh->texture;
+		if (texture == nullptr && item.mesh->mesh != nullptr)
+		{
+			texture = item.mesh->mesh->GDefaultTexture();
+		}
+
+		m_renderer->Draw(item.mesh->mesh, texture, item.world);
 	}
 }

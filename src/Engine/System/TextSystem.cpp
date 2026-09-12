@@ -25,18 +25,25 @@ void TextSystem::Update(GameManager* _gameManager)
 		TextComponent* textComponent = m_componentManager->GComponent<TextComponent>(entityId);
 		if (!textComponent->isInitialized)
 		{
-			// Load texture
-			if (textComponent->pathTexture)
+			if (!textComponent->isInitialized)
 			{
-				textComponent->texture = m_renderer->LoadTexture(textComponent->pathTexture->c_str());
+				if (textComponent->texture == nullptr && textComponent->pathTexture)
+				{
+					textComponent->texture = m_renderer->LoadTexture(textComponent->pathTexture->c_str());
+				}
+
+				if (textComponent->font == nullptr && textComponent->pathData)
+				{
+					textComponent->font = new Font();
+
+					if (textComponent->font->LoadFontData(textComponent, *textComponent->pathData))
+					{
+						delete textComponent->font;
+						textComponent->font = nullptr;
+					}
+				}
+				textComponent->isInitialized = true;
 			}
-			// Load font data
-			if (textComponent->pathData)
-			{
-				Font font;
-				font.LoadFontData(textComponent, *textComponent->pathData);
-			}
-			textComponent->isInitialized = true;
 		}
 	}
 }

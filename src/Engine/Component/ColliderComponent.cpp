@@ -5,9 +5,9 @@
 void ColliderComponent::Updatebound(const TransformComponent& _transform)
 {
 	if (boundBox != nullptr)
-		boundBox->Center = _transform.localTransform.position;
+		boundBox->Center = _transform.localTransform.position + centerOffset;
 	if (boundSphere != nullptr)
-		boundSphere->Center = _transform.localTransform.position;
+		boundSphere->Center = _transform.localTransform.position + centerOffset;
 }
 bool ColliderComponent::Intersect(ColliderComponent _other)
 {
@@ -58,10 +58,10 @@ Vector3f ColliderComponent::GetPenetrationVector(ColliderComponent* _other)
 		if (_other->colliderType == BOX)
 			return ResolveBoxBoxCollision(_other);
 		else
-			return ResolveSphereBoxCollision(*_other->boundSphere, *boundBox);
+			return ResolveBoxSphereCollision(*_other->boundSphere);
 	case SPHERE:
 		if (_other->colliderType == BOX)
-			return ResolveSphereBoxCollision(*boundSphere, *_other->boundBox);
+			return ResolveSphereBoxCollision(*_other->boundBox);
 		else
 			return ResolveSphereSphereCollision(_other);
 	default:
@@ -104,27 +104,6 @@ Vector3f ColliderComponent::ResolveSphereSphereCollision(ColliderComponent* _oth
 	// Return exact displacement to move this sphere out of other
 	return normal * penetration;
 }
-Vector3f ColliderComponent::ResolveSphereBoxCollision(const DirectX::BoundingSphere& _sphere,const DirectX::BoundingBox& _box)
-{
-	Vector3f closest;
-	closest.x = (std::max)(_box.Center.x - _box.Extents.x, (std::min)(_sphere.Center.x, _box.Center.x + _box.Extents.x));
-	closest.y = (std::max)(_box.Center.y - _box.Extents.y, (std::min)(_sphere.Center.y, _box.Center.y + _box.Extents.y));
-	closest.z = (std::max)(_box.Center.z - _box.Extents.z, (std::min)(_sphere.Center.z, _box.Center.z + _box.Extents.z));
-
-	Vector3f delta = _sphere.Center - closest;
-	float distSqr = Dot(delta, delta);
-
-	if (distSqr >= _sphere.Radius * _sphere.Radius)
-		return Vector3f(0, 0, 0); // no collision
-
-	float dist = sqrtf(distSqr);
-	float penetration = _sphere.Radius - dist;
-	if (dist == 0.f) // sphere center exactly at closest point
-		delta = Vector3f(0, 1, 0); // push up
-
-	Vector3f normal = Normalize(delta);
-	return normal * penetration; // move sphere out along this vector
-}
 Vector3f ColliderComponent::ResolveBoxBoxCollision(ColliderComponent* _other)
 {
 
@@ -147,6 +126,49 @@ Vector3f ColliderComponent::ResolveBoxBoxCollision(ColliderComponent* _other)
 	return axis * minPen;
 }
 
+Vector3f ColliderComponent::ResolveSphereBoxCollision(const DirectX::BoundingBox& _box)
+{
+	DirectX::BoundingSphere sphere = *boundSphere;
+	DirectX::BoundingBox box = _box;
+
+	Vector3f delta = box.Center - sphere.Center;
+
+	float px = (box.Extents.x + sphere.Radius) - std::abs(delta.x);
+	if (px <= 0) return Vector3f();
+	float py = (box.Extents.y + sphere.Radius) - std::abs(delta.y);
+	if (py <= 0) return Vector3f();
+	float pz = (box.Extents.z + sphere.Radius) - std::abs(delta.z);
+	if (pz <= 0) return Vector3f();
+
+	// find min penetration
+	float minPen = px;
+	Vector3f axis = (delta.x < 0.f) ? Vector3f(-1, 0, 0) : Vector3f(1, 0, 0);
+
+	if (py < minPen) { minPen = py; axis = (delta.y < 0.f) ? Vector3f(0, -1, 0) : Vector3f(0, 1, 0); }
+	if (pz < minPen) { minPen = pz; axis = (delta.z < 0.f) ? Vector3f(0, 0, -1) : Vector3f(0, 0, 1); }
+
+	return -(axis * minPen);
+}
+Vector3f ColliderComponent::ResolveBoxSphereCollision(const DirectX::BoundingSphere& _sphere)
+{
+	DirectX::BoundingBox box = *boundBox;
+	DirectX::BoundingSphere sphere = _sphere;
+
+	Vector3f delta = sphere.Center - box.Center;
+	float distSqr = Dot(delta, delta);
+
+	//if (distSqr >= sphere.Radius * sphere.Radius)
+	//	return Vector3f(0, 0, 0); // no collision
+
+	float dist = sqrtf(distSqr);
+	float penetration = sphere.Radius - dist;
+	if (dist == 0.f) // sphere center exactly at closest point
+		delta = Vector3f(0, 1, 0); // push up
+
+	Vector3f normal = Normalize(delta);
+	return normal * penetration; // move sphere out along this vector
+}
+
 
 Vector3f ColliderComponent::GetCollisionNormal(ColliderComponent* _other)
 {
@@ -167,7 +189,7 @@ Vector3f ColliderComponent::GetCollisionNormal(ColliderComponent* _other)
 		break;
 	case ColliderComponent::SPHERE:
 		if (_other->colliderType == BOX)
-			normal = BoxSphereCollisionNormal(_other);
+			normal = SphereBoxCollisionNormal(_other);
 		else
 			normal = SphereSphereCollisionNormal(_other);
 		break;
@@ -236,53 +258,28 @@ Vector3f ColliderComponent::SphereSphereCollisionNormal(ColliderComponent* _othe
 
 Vector3f ColliderComponent::BoxSphereCollisionNormal(ColliderComponent* _other)
 {
-	DirectX::BoundingBox box;
-	DirectX::BoundingSphere sphere;
-	if (colliderType == BOX)
-	{
-		box = *boundBox;
-		sphere = *_other->boundSphere;
-	}
-	else
-	{
-		box = *_other->boundBox;
-		sphere = *boundSphere;
-	}
+	DirectX::BoundingBox box = *boundBox;
+	DirectX::BoundingSphere sphere = *_other->boundSphere;
 
-	Vector3f closest;
+	Vector3f distance = sphere.Center - box.Center;
 
-	closest.x = (std::max)(box.Center.x - box.Extents.x,
-		(std::min)(sphere.Center.x, box.Center.x + box.Extents.x));
-
-	closest.y = (std::max)(box.Center.y - box.Extents.y,
-		(std::min)(sphere.Center.y, box.Center.y + box.Extents.y));
-
-	closest.z = (std::max)(box.Center.z - box.Extents.z,
-		(std::min)(sphere.Center.z, box.Center.z + box.Extents.z));
-
-	Vector3f d;
-
-	if (colliderType == BOX)
-	{
-		// A = box
-		d = Vector3f(
-			sphere.Center.x - closest.x,
-			sphere.Center.y - closest.y,
-			sphere.Center.z - closest.z
-		);
-	}
-	else
-	{
-		// A = sphere
-		d = Vector3f(
-			closest.x - sphere.Center.x,
-			closest.y - sphere.Center.y,
-			closest.z - sphere.Center.z
-		);
-	}
-
-	if (Dot(d, d) > sphere.Radius * sphere.Radius)
+	if (Dot(distance, distance) > sphere.Radius * sphere.Radius)
 		return Vector3f();
 
-	return Normalize(d);
+	return distance;
 }
+
+Vector3f ColliderComponent::SphereBoxCollisionNormal(ColliderComponent* _other)
+{
+	DirectX::BoundingSphere sphere = *boundSphere;
+	DirectX::BoundingBox box = *_other->boundBox;
+
+	Vector3f distance = box.Center - sphere.Center;
+
+	//if (Dot(distance, distance) > sphere.Radius * sphere.Radius)
+	//	return Vector3f();
+
+	return -distance;
+
+}
+ 
